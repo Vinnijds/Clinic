@@ -7,7 +7,37 @@
     <title>FonoKids · Dra. Luiza Jacinto — Fonoaudiologia Infantil</title>
     <meta name="description" content="FonoKids — Clínica de Fonoaudiologia Infantil liderada pela Dra. Luiza Jacinto. Cuidado acolhedor, lúdico e especializado em fala, linguagem, audiometria, TEA e motricidade orofacial.">
     <meta name="theme-color" content="#f19398">
-    <link rel="icon" type="image/png" href="img/Prancheta 14.png">
+    <link rel="icon" type="image/png" href="img/rainbow.png">
+
+    <!-- Open Graph & Compartilhamento (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="FonoKids · Dra. Luiza Jacinto">
+    <meta property="og:title" content="FonoKids · Fonoaudiologia Infantil com a Dra. Luiza Jacinto">
+    <meta property="og:description" content="Atendimento lúdico e acolhedor em fala, linguagem, audiometria, TEA e motricidade orofacial. Agende uma avaliação para o seu filho.">
+    <meta property="og:image" content="img/brand-hero.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FonoKids · Dra. Luiza Jacinto — Fonoaudiologia Infantil">
+    <meta name="twitter:description" content="Cuidado completo, lúdico e acolhedor para a comunicação infantil.">
+    <meta name="twitter:image" content="img/brand-hero.png">
+
+    <!-- SEO Local Estruturado (Google) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MedicalClinic",
+        "name": "FonoKids — Dra. Luiza Jacinto Fonoaudiologia Infantil",
+        "description": "Clínica de fonoaudiologia infantil especializada em fala, linguagem, audiometria, atendimento a crianças com TEA e motricidade orofacial.",
+        "medicalSpecialty": "SpeechPathology",
+        "email": "fonokids@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rua do Morango, nº 133, Centro de Brejo",
+            "addressCountry": "BR"
+        },
+        "openingHours": "Mo-Fr 08:00-18:00"
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +53,7 @@
     <header class="header" id="siteHeader">
         <div class="container header-inner">
             <a href="#inicio" class="brand" aria-label="FonoKids - Voltar ao início">
-                <img src="img/Prancheta 14.png" alt="" class="brand-rainbow" width="46" height="32">
+                <img src="img/rainbow.png" alt="" class="brand-rainbow" width="46" height="32">
                 <span class="brand-text">
                     <strong>FonoKids</strong>
                     <small>Dra. Luiza Jacinto</small>
@@ -35,7 +65,8 @@
                     <li><a href="#inicio" class="nav-link is-active">Início</a></li>
                     <li><a href="#clinica" class="nav-link">A Clínica</a></li>
                     <li><a href="#servicos" class="nav-link">Serviços</a></li>
-                    <li><a href="#sinais" class="nav-link">Quando procurar?</a></li>
+                    <li><a href="#marcos" class="nav-link">Marcos da Fala</a></li>
+                    <li><a href="#sinais" class="nav-link">Sinais</a></li>
                     <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
                     <li><a href="#duvidas" class="nav-link">Dúvidas</a></li>
                     <li><a href="#contato" class="nav-link">Contato</a></li>
@@ -43,11 +74,11 @@
             </nav>
 
             <div class="header-actions">
-                <a href="#contato" class="btn btn-primary btn-sm btn-header" data-scroll-contact>
+                <a href="#contato" class="btn btn-primary btn-sm btn-header">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
-                    <span>Agendar Consulta</span>
+                    <span>Agendar</span>
                 </a>
 
                 <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer">
@@ -64,7 +95,7 @@
     <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" aria-hidden="true">
         <div class="drawer-header">
             <div class="brand">
-                <img src="img/Prancheta 14.png" alt="" class="brand-rainbow" width="40" height="28">
+                <img src="img/rainbow.png" alt="" class="brand-rainbow" width="40" height="28">
                 <span class="brand-text">
                     <strong>FonoKids</strong>
                     <small>Fonoaudiologia Infantil</small>
@@ -80,6 +111,7 @@
             <li><a href="#inicio">Início</a></li>
             <li><a href="#clinica">A Clínica</a></li>
             <li><a href="#servicos">Nossos Serviços</a></li>
+            <li><a href="#marcos">Marcos da Fala por Idade</a></li>
             <li><a href="#sinais">Quando procurar?</a></li>
             <li><a href="#como-funciona">Como funciona</a></li>
             <li><a href="#depoimentos">Depoimentos</a></li>
@@ -87,7 +119,7 @@
             <li><a href="#contato">Contato</a></li>
         </ul>
         <div class="drawer-footer">
-            <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20FonoKids." target="_blank" rel="noopener" class="btn btn-primary btn-full">
+            <a href="#contato" data-whatsapp="Olá! Gostaria de agendar uma avaliação na FonoKids." target="_blank" rel="noopener" class="btn btn-primary btn-full">
                 Agendar pelo WhatsApp
             </a>
         </div>
@@ -98,7 +130,7 @@
 
         <!-- HERO -->
         <section id="inicio" class="hero">
-            <img src="img/Prancheta20.png" alt="" class="deco-swirl deco-swirl-hero" aria-hidden="true">
+            <img src="img/swirl.png" alt="" class="deco-swirl deco-swirl-hero" width="240" height="164" aria-hidden="true">
 
             <div class="container hero-grid">
                 <div class="hero-content reveal">
@@ -116,13 +148,13 @@
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20consulta%20na%20FonoKids." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                        <a href="#contato" data-whatsapp="Olá! Gostaria de marcar uma consulta na FonoKids." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
                             <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.42z" />
                             </svg>
                             <span>Marcar consulta no WhatsApp</span>
                         </a>
-                        <a href="#servicos" class="btn btn-outline btn-lg">Conhecer serviços</a>
+                        <a href="#marcos" class="btn btn-outline btn-lg">Ver marcos da fala</a>
                     </div>
 
                     <ul class="hero-trust" aria-label="Diferenciais do atendimento">
@@ -145,7 +177,7 @@
                     <div class="hero-art-card">
                         <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
                         <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
-                        <img src="img/principal 01.png" alt="Ilustração oficial Luiza Jacinto Fonoaudiologia com peças de quebra-cabeça, flores e corações" class="hero-art-img" width="520" height="650">
+                        <img src="img/brand-hero.png" alt="Ilustração oficial Luiza Jacinto Fonoaudiologia com peças de quebra-cabeça, flores e corações" class="hero-art-img" width="440" height="575" fetchpriority="high">
                         <div class="floating-badge floating-badge-top">
                             <span class="badge-dot badge-dot-green" aria-hidden="true"></span>
                             <div>
@@ -154,7 +186,7 @@
                             </div>
                         </div>
                         <div class="floating-badge floating-badge-bottom">
-                            <img src="img/Prancheta 14.png" alt="" width="34" height="24" aria-hidden="true">
+                            <img src="img/rainbow.png" alt="" width="34" height="24" aria-hidden="true">
                             <div>
                                 <strong>Ambiente acolhedor</strong>
                                 <small>Aprender brincando</small>
@@ -178,11 +210,42 @@
                 <div class="clinic-grid">
                     <div class="clinic-media reveal">
                         <div class="clinic-frame">
-                            <img src="img/clinica1.PNG" alt="Ilustração acolhedora com arco-íris pastel e nuvens da clínica FonoKids" class="clinic-img" loading="lazy">
+                            <img src="img/clinic-rainbow.png" alt="Ilustração acolhedora com arco-íris pastel e nuvens da clínica FonoKids" class="clinic-img" width="414" height="277" loading="lazy">
                             <div class="clinic-caption">
-                                <span class="caption-tag">Liderança clínica</span>
-                                <p><strong>Dra. Luiza Jacinto</strong> · Fonoaudióloga infantil dedicada ao desenvolvimento pleno de cada criança.</p>
+                                <div class="caption-head">
+                                    <span class="caption-tag">Responsável técnica</span>
+                                    <span class="crfa-badge" data-clinic-crfa>CRFa · Fonoaudiologia</span>
+                                </div>
+                                <p><strong>Dra. Luiza Jacinto</strong> · Fonoaudióloga infantil dedicada ao desenvolvimento pleno, leve e respeitoso de cada criança.</p>
                             </div>
+                        </div>
+
+                        <!-- Formas de atendimento -->
+                        <div class="care-modes">
+                            <h3>Formas de atendimento</h3>
+                            <ul class="care-modes-list">
+                                <li>
+                                    <span class="care-dot care-dot-green" aria-hidden="true"></span>
+                                    <div>
+                                        <strong>Presencial lúdico</strong>
+                                        <small>Consultório preparado para receber a criança com conforto e segurança.</small>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="care-dot care-dot-pink" aria-hidden="true"></span>
+                                    <div>
+                                        <strong>Orientação parental</strong>
+                                        <small>Encontros presenciais ou online para apoiar a rotina da família em casa.</small>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="care-dot care-dot-yellow" aria-hidden="true"></span>
+                                    <div>
+                                        <strong>Particular e recibo para reembolso</strong>
+                                        <small>Emitimos recibo/nota para solicitação de reembolso junto ao seu plano de saúde.</small>
+                                    </div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
 
@@ -318,8 +381,156 @@
             </div>
         </section>
 
+        <!-- MARCOS DA FALA POR IDADE (INTERATIVO) -->
+        <section id="marcos" class="section bg-white">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag">Desenvolvimento infantil</span>
+                    <h2 class="heading-secondary">Marcos da fala por idade</h2>
+                    <p class="text-normal section-subtitle">
+                        Escolha a faixa etária do seu filho para ver o que costuma surgir em cada etapa e uma dica prática para estimular brincando.
+                    </p>
+                </div>
+
+                <div class="milestones-shell reveal">
+                    <div class="milestone-tabs" role="tablist" aria-label="Faixas etárias do desenvolvimento da fala">
+                        <button type="button" role="tab" id="tab-0-1" aria-selected="true" aria-controls="panel-0-1" class="milestone-tab is-active">0 a 1 ano</button>
+                        <button type="button" role="tab" id="tab-1-2" aria-selected="false" aria-controls="panel-1-2" class="milestone-tab" tabindex="-1">1 a 2 anos</button>
+                        <button type="button" role="tab" id="tab-2-3" aria-selected="false" aria-controls="panel-2-3" class="milestone-tab" tabindex="-1">2 a 3 anos</button>
+                        <button type="button" role="tab" id="tab-3-5" aria-selected="false" aria-controls="panel-3-5" class="milestone-tab" tabindex="-1">3 a 5 anos</button>
+                        <button type="button" role="tab" id="tab-5-plus" aria-selected="false" aria-controls="panel-5-plus" class="milestone-tab" tabindex="-1">5+ anos</button>
+                    </div>
+
+                    <!-- Painel 0 a 1 ano -->
+                    <div role="tabpanel" id="panel-0-1" aria-labelledby="tab-0-1" class="milestone-panel">
+                        <div class="milestone-main">
+                            <span class="milestone-age-pill pill-pink">Primeiros sons e gestos</span>
+                            <h3>De 0 a 1 ano: os primeiros diálogos</h3>
+                            <ul class="milestone-list">
+                                <li>Reage a sons familiares, vira o rostinho para a voz dos pais e sorri em resposta.</li>
+                                <li>Emite balbucios variados (“mamama”, “bababa”) e imita entonações.</li>
+                                <li>Usa gestos como dar tchau, apontar ou levantar os bracinhos para se comunicar.</li>
+                                <li>Por volta de 12 meses, surgem as primeiras palavrinhas com significado.</li>
+                            </ul>
+                        </div>
+                        <aside class="milestone-side">
+                            <div class="milestone-tip">
+                                <strong>Dica para estimular em casa</strong>
+                                <p>Narre o que vocês estão fazendo (banho, troca, passeio) olhando nos olhos do bebê e respondendo aos balbucios como se fosse uma conversa.</p>
+                            </div>
+                            <div class="milestone-alert">
+                                <strong>Quando conversar com a fono?</strong>
+                                <p>Se o bebê não reage a sons, não faz contato visual ou não balbucia próximo aos 9–12 meses.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-age-contact="0 a 1 ano">Tirar dúvida sobre esta fase</button>
+                        </aside>
+                    </div>
+
+                    <!-- Painel 1 a 2 anos -->
+                    <div role="tabpanel" id="panel-1-2" aria-labelledby="tab-1-2" class="milestone-panel" hidden>
+                        <div class="milestone-main">
+                            <span class="milestone-age-pill pill-green">Explosão das palavras</span>
+                            <h3>De 1 a 2 anos: descobrindo o vocabulário</h3>
+                            <ul class="milestone-list">
+                                <li>Aponta para objetos e figuras quando perguntado (“cadê o cachorro?”).</li>
+                                <li>Compreende comandos simples do dia a dia (“pega a bola”, “dá pra mamãe”).</li>
+                                <li>Amplia o vocabulário mês a mês e começa a imitar sons de animais e objetos.</li>
+                                <li>Próximo aos 2 anos, começa a juntar duas palavras (“mais água”, “cadê papai”).</li>
+                            </ul>
+                        </div>
+                        <aside class="milestone-side">
+                            <div class="milestone-tip">
+                                <strong>Dica para estimular em casa</strong>
+                                <p>Evite antecipar tudo só pelo gesto: nomeie com calma o que a criança apontou e espere alguns segundos para ela tentar repetir.</p>
+                            </div>
+                            <div class="milestone-alert">
+                                <strong>Quando conversar com a fono?</strong>
+                                <p>Se aos 18 meses fala muito poucas palavras ou aos 2 anos ainda não combina duas palavras.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-age-contact="1 a 2 anos">Tirar dúvida sobre esta fase</button>
+                        </aside>
+                    </div>
+
+                    <!-- Painel 2 a 3 anos -->
+                    <div role="tabpanel" id="panel-2-3" aria-labelledby="tab-2-3" class="milestone-panel" hidden>
+                        <div class="milestone-main">
+                            <span class="milestone-age-pill pill-yellow">Frases e curiosidade</span>
+                            <h3>De 2 a 3 anos: pequenas frases e perguntas</h3>
+                            <ul class="milestone-list">
+                                <li>Forma frases de 3 ou mais palavras para contar vontades e descobertas.</li>
+                                <li>Começa a fazer perguntas (“o quê?”, “onde?”) e usa pronomes como “eu” e “meu”.</li>
+                                <li>A família já compreende a maior parte do que a criança fala no dia a dia.</li>
+                                <li>Participa de brincadeiras simbólicas (faz de conta com bonecos, carrinhos, comidinha).</li>
+                            </ul>
+                        </div>
+                        <aside class="milestone-side">
+                            <div class="milestone-tip">
+                                <strong>Dica para estimular em casa</strong>
+                                <p>Expanda as frases dele com naturalidade: se disser “carro caiu”, responda “É verdade! O carro azul caiu no chão!”.</p>
+                            </div>
+                            <div class="milestone-alert">
+                                <strong>Quando conversar com a fono?</strong>
+                                <p>Se a fala é muito difícil de entender até pela família ou se a criança demonstra frustração ao tentar se expressar.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-age-contact="2 a 3 anos">Tirar dúvida sobre esta fase</button>
+                        </aside>
+                    </div>
+
+                    <!-- Painel 3 a 5 anos -->
+                    <div role="tabpanel" id="panel-3-5" aria-labelledby="tab-3-5" class="milestone-panel" hidden>
+                        <div class="milestone-main">
+                            <span class="milestone-age-pill pill-lavender">Histórias e clareza</span>
+                            <h3>De 3 a 5 anos: contando histórias com clareza</h3>
+                            <ul class="milestone-list">
+                                <li>Conta como foi o dia na escola e narra pequenas histórias com começo, meio e fim.</li>
+                                <li>Pessoas fora da família já conseguem compreender bem o que ela diz.</li>
+                                <li>Mantém diálogos mais longos, respeitando a vez de falar e de ouvir.</li>
+                                <li>Desenvolve consciência de rimas e sons iniciais — base importante para a alfabetização.</li>
+                            </ul>
+                        </div>
+                        <aside class="milestone-side">
+                            <div class="milestone-tip">
+                                <strong>Dica para estimular em casa</strong>
+                                <p>Leiam livrinhos juntos todos os dias e peça para a criança recontar a história olhando apenas as ilustrações.</p>
+                            </div>
+                            <div class="milestone-alert">
+                                <strong>Quando conversar com a fono?</strong>
+                                <p>Se persistem muitas trocas de letras, gagueira frequente ou respiração constante pela boca.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-age-contact="3 a 5 anos">Tirar dúvida sobre esta fase</button>
+                        </aside>
+                    </div>
+
+                    <!-- Painel 5+ anos -->
+                    <div role="tabpanel" id="panel-5-plus" aria-labelledby="tab-5-plus" class="milestone-panel" hidden>
+                        <div class="milestone-main">
+                            <span class="milestone-age-pill pill-peach">Fala completa e leitura</span>
+                            <h3>A partir dos 5 anos: pronúncia, leitura e escrita</h3>
+                            <ul class="milestone-list">
+                                <li>Já produz praticamente todos os sons da língua portuguesa, incluindo encontros consonantais (como “pr”, “bl”, “tr”).</li>
+                                <li>Organiza ideias com clareza para explicar regras de jogos ou acontecimentos.</li>
+                                <li>Associa letras e sons com mais segurança no processo de alfabetização.</li>
+                                <li>Mantém boa mastigação, deglutição e postura respiratória equilibrada.</li>
+                            </ul>
+                        </div>
+                        <aside class="milestone-side">
+                            <div class="milestone-tip">
+                                <strong>Dica para estimular em casa</strong>
+                                <p>Brinquem de “adivinhar palavras que começam com o mesmo som” e jogos de tabuleiro que incentivem explicar ideias.</p>
+                            </div>
+                            <div class="milestone-alert">
+                                <strong>Quando conversar com a fono?</strong>
+                                <p>Se ainda troca sons como R/L ou S/Z, tem dificuldade na leitura/escrita ou desatenção ao ouvir instruções.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-age-contact="5 anos ou mais">Tirar dúvida sobre esta fase</button>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CHECKLIST INTERATIVO PARA PAIS -->
-        <section id="sinais" class="section bg-white">
+        <section id="sinais" class="section bg-cream">
             <div class="container">
                 <div class="signals-box reveal">
                     <div class="signals-header">
@@ -363,7 +574,7 @@
                             <p id="signalsResultText">Quanto mais cedo a avaliação começa, mais leve e natural é o desenvolvimento da criança.</p>
                         </div>
                         <div class="signals-result-actions">
-                            <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20uma%20avalia%C3%A7%C3%A3o%20infantil." target="_blank" rel="noopener" id="signalsWhatsappBtn" class="btn btn-primary btn-sm">
+                            <a href="#contato" data-whatsapp="Olá! Gostaria de conversar sobre uma avaliação infantil na FonoKids." target="_blank" rel="noopener" id="signalsWhatsappBtn" class="btn btn-primary btn-sm">
                                 Conversar no WhatsApp
                             </a>
                             <button type="button" id="signalsUseFormBtn" class="btn btn-outline btn-sm" hidden>
@@ -376,7 +587,7 @@
         </section>
 
         <!-- COMO FUNCIONA -->
-        <section id="como-funciona" class="section bg-cream">
+        <section id="como-funciona" class="section bg-white">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <span class="section-tag">Jornada acolhedora</span>
@@ -407,7 +618,7 @@
         </section>
 
         <!-- DEPOIMENTOS -->
-        <section id="depoimentos" class="section bg-white">
+        <section id="depoimentos" class="section bg-cream">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <span class="section-tag">Famílias felizes</span>
@@ -464,7 +675,7 @@
         </section>
 
         <!-- FAQ -->
-        <section id="duvidas" class="section bg-cream">
+        <section id="duvidas" class="section bg-white">
             <div class="container container-narrow">
                 <div class="section-header text-center reveal">
                     <span class="section-tag">Tire suas dúvidas</span>
@@ -511,12 +722,22 @@
                             <p>Sim! A participação da família acelera muito os resultados. Compartilhamos sugestões de brincadeiras e hábitos simples para aplicar no dia a dia, de forma leve e prazerosa.</p>
                         </div>
                     </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Vocês emitem recibo para reembolso do plano de saúde?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Sim! Fornecemos recibo e documentação necessária para que a família possa solicitar o reembolso junto ao convênio, conforme as regras do seu plano.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- CONTATO -->
-        <section id="contato" class="section bg-white">
+        <section id="contato" class="section bg-cream">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <span class="section-tag">Vamos conversar</span>
@@ -530,7 +751,7 @@
                     <!-- Cartão de Informações -->
                     <div class="contact-info-card reveal">
                         <div class="contact-info-head">
-                            <img src="img/Prancheta 14.png" alt="" width="44" height="30" aria-hidden="true">
+                            <img src="img/rainbow.png" alt="" width="44" height="31" aria-hidden="true">
                             <div>
                                 <h3>Atendimento acolhedor</h3>
                                 <p>Estamos prontos para receber sua família.</p>
@@ -544,7 +765,7 @@
                                 </span>
                                 <div>
                                     <span class="contact-label">WhatsApp</span>
-                                    <a href="https://wa.me/55" target="_blank" rel="noopener" class="contact-value">(XX) XXXX-XXXX</a>
+                                    <a href="#contato" data-whatsapp="Olá! Gostaria de falar com a FonoKids." data-clinic-phone target="_blank" rel="noopener" class="contact-value">(XX) XXXX-XXXX</a>
                                 </div>
                             </li>
                             <li>
@@ -554,9 +775,9 @@
                                 <div class="contact-email-row">
                                     <div>
                                         <span class="contact-label">E-mail</span>
-                                        <a href="mailto:fonokids@gmail.com" class="contact-value">fonokids@gmail.com</a>
+                                        <a href="mailto:fonokids@gmail.com" data-clinic-email class="contact-value">fonokids@gmail.com</a>
                                     </div>
-                                    <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="fonokids@gmail.com">Copiar</button>
+                                    <button type="button" class="copy-btn" id="copyEmailBtn">Copiar</button>
                                 </div>
                             </li>
                             <li>
@@ -565,7 +786,10 @@
                                 </span>
                                 <div>
                                     <span class="contact-label">Endereço</span>
-                                    <p class="contact-value">Rua do Morango, nº 133 · Centro de Brejo</p>
+                                    <p class="contact-value" data-clinic-address>Rua do Morango, nº 133 · Centro de Brejo</p>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Rua+do+Morango+133+Centro+de+Brejo" data-clinic-maps target="_blank" rel="noopener" class="maps-link">
+                                        Abrir rota no Google Maps →
+                                    </a>
                                 </div>
                             </li>
                             <li>
@@ -574,7 +798,7 @@
                                 </span>
                                 <div>
                                     <span class="contact-label">Horário de atendimento</span>
-                                    <p class="contact-value">Segunda a Sexta · 08h às 18h</p>
+                                    <p class="contact-value" data-clinic-hours>Segunda a Sexta · 08h às 18h</p>
                                 </div>
                             </li>
                         </ul>
@@ -582,13 +806,13 @@
                         <div class="contact-socials">
                             <span>Acompanhe nas redes:</span>
                             <div class="social-links">
-                                <a href="#contato" aria-label="Instagram da FonoKids" class="social-btn">
+                                <a href="#contato" data-clinic-instagram target="_blank" rel="noopener" aria-label="Instagram da FonoKids" class="social-btn">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                                 </a>
-                                <a href="#contato" aria-label="Facebook da FonoKids" class="social-btn">
+                                <a href="#contato" data-clinic-facebook target="_blank" rel="noopener" aria-label="Facebook da FonoKids" class="social-btn">
                                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" /></svg>
                                 </a>
-                                <a href="https://wa.me/55" target="_blank" rel="noopener" aria-label="WhatsApp da FonoKids" class="social-btn">
+                                <a href="#contato" data-whatsapp="Olá! Gostaria de falar com a FonoKids." target="_blank" rel="noopener" aria-label="WhatsApp da FonoKids" class="social-btn">
                                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.42z" /></svg>
                                 </a>
                             </div>
@@ -650,7 +874,7 @@
         <div class="container footer-grid">
             <div class="footer-col">
                 <a href="#inicio" class="brand brand-footer">
-                    <img src="img/Prancheta 14.png" alt="" class="brand-rainbow" width="46" height="32">
+                    <img src="img/rainbow.png" alt="" class="brand-rainbow" width="46" height="32">
                     <span class="brand-text">
                         <strong>FonoKids</strong>
                         <small>Dra. Luiza Jacinto</small>
@@ -665,6 +889,7 @@
                     <li><a href="#inicio">Início</a></li>
                     <li><a href="#clinica">A Clínica</a></li>
                     <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#marcos">Marcos da Fala</a></li>
                     <li><a href="#sinais">Quando procurar?</a></li>
                     <li><a href="#depoimentos">Depoimentos</a></li>
                     <li><a href="#duvidas">Dúvidas frequentes</a></li>
@@ -674,9 +899,9 @@
             <div class="footer-col">
                 <h3 class="footer-heading">Contato</h3>
                 <address class="footer-address">
-                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/55" target="_blank" rel="noopener">(XX) XXXX-XXXX</a></p>
-                    <p><strong>E-mail:</strong> <a href="mailto:fonokids@gmail.com">fonokids@gmail.com</a></p>
-                    <p><strong>Endereço:</strong> Rua do Morango, nº 133, Centro de Brejo</p>
+                    <p><strong>WhatsApp:</strong> <a href="#contato" data-whatsapp="Olá! Gostaria de falar com a FonoKids." data-clinic-phone target="_blank" rel="noopener">(XX) XXXX-XXXX</a></p>
+                    <p><strong>E-mail:</strong> <a href="mailto:fonokids@gmail.com" data-clinic-email>fonokids@gmail.com</a></p>
+                    <p><strong>Endereço:</strong> <span data-clinic-address>Rua do Morango, nº 133, Centro de Brejo</span></p>
                 </address>
             </div>
         </div>
@@ -694,7 +919,7 @@
             </svg>
         </button>
 
-        <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20FonoKids." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Agendar consulta pelo WhatsApp">
+        <a href="#contato" data-whatsapp="Olá! Gostaria de agendar uma consulta na FonoKids." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Agendar consulta pelo WhatsApp">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.42z" />
             </svg>

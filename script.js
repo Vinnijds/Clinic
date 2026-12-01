@@ -1,11 +1,67 @@
 (() => {
     'use strict';
 
-    // Coloque aqui o WhatsApp real da clínica (DDI + DDD + número, só dígitos). Ex: '5581999999999'
-    const WHATSAPP_NUMBER = '55';
+    /**
+     * CONFIGURAÇÃO CENTRAL DA CLÍNICA
+     * Altere aqui os dados reais uma única vez — todos os links de WhatsApp,
+     * telefone, e-mail, redes sociais, endereço, Maps e CRFa se atualizam sozinhos.
+     */
+    const CLINIC_CONFIG = {
+        whatsappNumber: '55', // Ex: '5581999999999' (DDI + DDD + número, só dígitos)
+        whatsappDisplay: '(XX) XXXX-XXXX',
+        email: 'fonokids@gmail.com',
+        address: 'Rua do Morango, nº 133 · Centro de Brejo',
+        mapsQuery: 'Rua do Morango, 133, Centro de Brejo',
+        hours: 'Segunda a Sexta · 08h às 18h',
+        crfa: 'CRFa · Fonoaudiologia',
+        instagramUrl: '', // Ex: 'https://instagram.com/fonokids'
+        facebookUrl: '',  // Ex: 'https://facebook.com/fonokids'
+    };
 
     const buildWhatsappUrl = (text) =>
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+    const applyClinicConfig = () => {
+        document.querySelectorAll('[data-whatsapp]').forEach((el) => {
+            el.href = buildWhatsappUrl(el.dataset.whatsapp || 'Olá! Gostaria de falar com a FonoKids.');
+        });
+        document.querySelectorAll('[data-clinic-phone]').forEach((el) => {
+            el.textContent = CLINIC_CONFIG.whatsappDisplay;
+        });
+        document.querySelectorAll('[data-clinic-email]').forEach((el) => {
+            el.textContent = CLINIC_CONFIG.email;
+            if (el.tagName === 'A') el.href = `mailto:${CLINIC_CONFIG.email}`;
+        });
+        document.querySelectorAll('[data-clinic-address]').forEach((el) => {
+            el.textContent = CLINIC_CONFIG.address;
+        });
+        document.querySelectorAll('[data-clinic-hours]').forEach((el) => {
+            el.textContent = CLINIC_CONFIG.hours;
+        });
+        document.querySelectorAll('[data-clinic-crfa]').forEach((el) => {
+            el.textContent = CLINIC_CONFIG.crfa;
+        });
+        document.querySelectorAll('[data-clinic-maps]').forEach((el) => {
+            el.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC_CONFIG.mapsQuery)}`;
+        });
+        document.querySelectorAll('[data-clinic-instagram]').forEach((el) => {
+            if (CLINIC_CONFIG.instagramUrl) {
+                el.href = CLINIC_CONFIG.instagramUrl;
+            } else {
+                el.removeAttribute('target');
+                el.href = '#contato';
+            }
+        });
+        document.querySelectorAll('[data-clinic-facebook]').forEach((el) => {
+            if (CLINIC_CONFIG.facebookUrl) {
+                el.href = CLINIC_CONFIG.facebookUrl;
+            } else {
+                el.removeAttribute('target');
+                el.href = '#contato';
+            }
+        });
+    };
+    applyClinicConfig();
 
     // Atualiza o ano no rodapé automaticamente
     const yearEl = document.getElementById('currentYear');
@@ -125,6 +181,50 @@
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
     }
 
+    // ================= MARCOS DA FALA POR IDADE (ABAS ACESSÍVEIS) =================
+    const milestoneTabs = [...document.querySelectorAll('.milestone-tab')];
+    const activateMilestoneTab = (tab, moveFocus = false) => {
+        milestoneTabs.forEach((t) => {
+            const isTarget = t === tab;
+            t.classList.toggle('is-active', isTarget);
+            t.setAttribute('aria-selected', String(isTarget));
+            t.tabIndex = isTarget ? 0 : -1;
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !isTarget;
+        });
+        if (moveFocus) tab.focus();
+    };
+
+    milestoneTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateMilestoneTab(tab));
+        tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                activateMilestoneTab(milestoneTabs[(idx + 1) % milestoneTabs.length], true);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                activateMilestoneTab(milestoneTabs[(idx - 1 + milestoneTabs.length) % milestoneTabs.length], true);
+            }
+        });
+    });
+
+    const msgField = document.getElementById('mensagem');
+    const nameField = document.getElementById('nome');
+    const serviceField = document.getElementById('servico');
+
+    document.querySelectorAll('[data-age-contact]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const age = btn.dataset.ageContact;
+            if (serviceField) serviceField.value = 'Avaliação de Fala e Linguagem';
+            if (msgField) {
+                msgField.value = `Tenho uma dúvida sobre o desenvolvimento da fala do meu filho (faixa de ${age}). Gostaria de agendar uma avaliação.`;
+            }
+            document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => nameField?.focus(), 450);
+            showToast(`Faixa "${age}" preenchida no formulário!`);
+        });
+    });
+
     // ================= CHECKLIST INTERATIVO DE SINAIS =================
     const signalChips = [...document.querySelectorAll('.signal-chip')];
     const signalsTitle = document.getElementById('signalsResultTitle');
@@ -163,10 +263,6 @@
         });
     });
 
-    const msgField = document.getElementById('mensagem');
-    const nameField = document.getElementById('nome');
-    const serviceField = document.getElementById('servico');
-
     signalsFormBtn?.addEventListener('click', () => {
         const selected = getSelectedSignals();
         if (msgField && selected.length) {
@@ -195,7 +291,6 @@
             const panel = item?.querySelector('.faq-panel');
             const expanded = trigger.getAttribute('aria-expanded') === 'true';
 
-            // Fecha outros itens abertos para manter a leitura limpa
             document.querySelectorAll('.faq-item.is-open').forEach((openItem) => {
                 if (openItem === item) return;
                 openItem.classList.remove('is-open');
@@ -213,7 +308,7 @@
     // ================= COPIAR E-MAIL =================
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     copyEmailBtn?.addEventListener('click', async () => {
-        const value = copyEmailBtn.dataset.copy || '';
+        const value = CLINIC_CONFIG.email;
         try {
             await navigator.clipboard.writeText(value);
             copyEmailBtn.textContent = 'Copiado ✓';
@@ -273,7 +368,7 @@
         window.open(url, '_blank', 'noopener');
 
         if (formFeedback) {
-            formFeedback.textContent = 'Mensagem preparada! Conclua o envio na janela do WhatsApp ou se preferir escreva para fonokids@gmail.com.';
+            formFeedback.textContent = `Mensagem preparada! Conclua o envio na janela do WhatsApp ou escreva para ${CLINIC_CONFIG.email}.`;
             formFeedback.className = 'form-feedback is-success';
             formFeedback.hidden = false;
         }
