@@ -1,164 +1,710 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FonoKids - Clínica de Fonoaudiologia Infantil</title>
-    <meta name="description" content="FonoKids: a sua clínica de confiança para o cuidado completo das crianças.">
-    <link rel="stylesheet" href="style.css">
+    <title>FonoKids · Dra. Luiza Jacinto — Fonoaudiologia Infantil</title>
+    <meta name="description" content="FonoKids — Clínica de Fonoaudiologia Infantil liderada pela Dra. Luiza Jacinto. Cuidado acolhedor, lúdico e especializado em fala, linguagem, audiometria, TEA e motricidade orofacial.">
+    <meta name="theme-color" content="#f19398">
+    <link rel="icon" type="image/png" href="img/Prancheta 14.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
 
-    <header class="header">
-        <a href="#inicio" class="logo">
-            <img src="img/logo.png" alt="Logo FonoKids">
-        </a>
-        <nav class="nav">
-            <ul class="nav-list">
-                <li><a href="#inicio" class="nav-link">Início</a></li>
-                <li><a href="#clinica" class="nav-link">Clínica</a></li>
-                <li><a href="#servicos" class="nav-link">Serviços</a></li>
-                <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
-                <li><a href="#contato" class="nav-link">Contato</a></li>
-            </ul>
-        </nav>
-        <a href="https://wa.me/55" target="_blank" class="btn btn-primary btn-header">Agendar Consulta</a>
+    <!-- ================= HEADER ================= -->
+    <header class="header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="FonoKids - Voltar ao início">
+                <img src="img/Prancheta 14.png" alt="" class="brand-rainbow" width="46" height="32">
+                <span class="brand-text">
+                    <strong>FonoKids</strong>
+                    <small>Dra. Luiza Jacinto</small>
+                </span>
+            </a>
+
+            <nav class="nav" id="mainNav" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link is-active">Início</a></li>
+                    <li><a href="#clinica" class="nav-link">A Clínica</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#sinais" class="nav-link">Quando procurar?</a></li>
+                    <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
+                    <li><a href="#duvidas" class="nav-link">Dúvidas</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#contato" class="btn btn-primary btn-sm btn-header" data-scroll-contact>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Agendar Consulta</span>
+                </a>
+
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section id="inicio" class="hero-section container">
-            <div class="hero-content">
-                <h1 class="heading-primary">Garanta uma vida de alegria para o seu filho</h1>
-                <p class="text-large">
-                    A FonoKids é a clínica de confiança para o cuidado completo das crianças. Com profissionais
-                    dedicados e serviços especializados, oferecemos uma experiência acolhedora e personalizada,
-                    garantindo o bem-estar e o desenvolvimento dos pequenos.
-                </p>
-                <div class="hero-buttons">
-                    <a href="https://wa.me/55" target="_blank" class="btn btn-primary">Marque uma consulta</a>
-                    <a href="#clinica" class="btn btn-outline">Conheça nossa Clínica</a>
+    <!-- Menu Mobile Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="brand">
+                <img src="img/Prancheta 14.png" alt="" class="brand-rainbow" width="40" height="28">
+                <span class="brand-text">
+                    <strong>FonoKids</strong>
+                    <small>Fonoaudiologia Infantil</small>
+                </span>
+            </div>
+            <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <ul class="drawer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#clinica">A Clínica</a></li>
+            <li><a href="#servicos">Nossos Serviços</a></li>
+            <li><a href="#sinais">Quando procurar?</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+        <div class="drawer-footer">
+            <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20FonoKids." target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                Agendar pelo WhatsApp
+            </a>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main id="conteudo">
+
+        <!-- HERO -->
+        <section id="inicio" class="hero">
+            <img src="img/Prancheta20.png" alt="" class="deco-swirl deco-swirl-hero" aria-hidden="true">
+
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <span class="eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        Fonoaudiologia Infantil · Dra. Luiza Jacinto
+                    </span>
+
+                    <h1 class="heading-primary">
+                        Garanta uma vida de <span>alegria e voz</span> para o seu filho
+                    </h1>
+
+                    <p class="hero-lead">
+                        A <strong>FonoKids</strong> é a clínica de confiança para o cuidado completo da comunicação infantil. Com um ambiente lúdico, acolhedor e atendimento individualizado, acompanhamos cada conquista dos pequenos lado a lado com a família.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20consulta%20na%20FonoKids." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.42z" />
+                            </svg>
+                            <span>Marcar consulta no WhatsApp</span>
+                        </a>
+                        <a href="#servicos" class="btn btn-outline btn-lg">Conhecer serviços</a>
+                    </div>
+
+                    <ul class="hero-trust" aria-label="Diferenciais do atendimento">
+                        <li>
+                            <span class="trust-icon trust-green" aria-hidden="true">✓</span>
+                            <span>Atendimento lúdico e acolhedor</span>
+                        </li>
+                        <li>
+                            <span class="trust-icon trust-pink" aria-hidden="true">✓</span>
+                            <span>Especialistas em fala e TEA</span>
+                        </li>
+                        <li>
+                            <span class="trust-icon trust-yellow" aria-hidden="true">✓</span>
+                            <span>Orientação próxima aos pais</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-art-card">
+                        <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+                        <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+                        <img src="img/principal 01.png" alt="Ilustração oficial Luiza Jacinto Fonoaudiologia com peças de quebra-cabeça, flores e corações" class="hero-art-img" width="520" height="650">
+                        <div class="floating-badge floating-badge-top">
+                            <span class="badge-dot badge-dot-green" aria-hidden="true"></span>
+                            <div>
+                                <strong>Cuidado infantil</strong>
+                                <small>Desenvolvimento no ritmo da criança</small>
+                            </div>
+                        </div>
+                        <div class="floating-badge floating-badge-bottom">
+                            <img src="img/Prancheta 14.png" alt="" width="34" height="24" aria-hidden="true">
+                            <div>
+                                <strong>Ambiente acolhedor</strong>
+                                <small>Aprender brincando</small>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="hero-image">
-                <img src="img/principal 01.png" alt="Crianças sorrindo e brincando">
+
+            <!-- Divisor suave em onda -->
+            <div class="wave-divider wave-to-white" aria-hidden="true">
+                <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+                    <path d="M0,36 C280,78 520,0 760,34 C1020,70 1240,18 1440,42 L1440,72 L0,72 Z" fill="currentColor" />
+                </svg>
             </div>
         </section>
 
-        <section id="clinica" class="clinica-section section">
+        <!-- A CLÍNICA -->
+        <section id="clinica" class="section bg-white">
             <div class="container">
-                <div class="image-text-group">
-                    <div class="text-content">
-                        <h2 class="heading-secondary">Nosso espaço foi feito para o seu filho</h2>
+                <div class="clinic-grid">
+                    <div class="clinic-media reveal">
+                        <div class="clinic-frame">
+                            <img src="img/clinica1.PNG" alt="Ilustração acolhedora com arco-íris pastel e nuvens da clínica FonoKids" class="clinic-img" loading="lazy">
+                            <div class="clinic-caption">
+                                <span class="caption-tag">Liderança clínica</span>
+                                <p><strong>Dra. Luiza Jacinto</strong> · Fonoaudióloga infantil dedicada ao desenvolvimento pleno de cada criança.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clinic-body reveal">
+                        <span class="section-tag">Sobre a FonoKids</span>
+                        <h2 class="heading-secondary">Nosso espaço foi pensado para acolher o seu filho</h2>
                         <p class="text-normal">
-                            Nossa clínica é um lugar onde a paixão pelo desenvolvimento infantil se une à excelência em cuidados fonoaudiológicos. Sob a liderança da Dra. Luiza Jacinto, uma profissional altamente qualificada, oferecemos um ambiente seguro e alegre para o seu filho.
+                            Nossa clínica é um lugar onde a paixão pelo desenvolvimento infantil se une à excelência técnica em cuidados fonoaudiológicos. Sob a liderança da <strong>Dra. Luiza Jacinto</strong>, oferecemos um espaço seguro, leve e alegre para que cada criança se sinta confiante para explorar sua comunicação.
+                        </p>
+
+                        <div class="pillars-grid">
+                            <article class="pillar-card pillar-pink">
+                                <span class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                                </span>
+                                <h3>Afeto e ludicidade</h3>
+                                <p>Sessões estruturadas por meio do brincar, respeitando o tempo e o conforto de cada criança.</p>
+                            </article>
+
+                            <article class="pillar-card pillar-green">
+                                <span class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                                </span>
+                                <h3>Plano individualizado</h3>
+                                <p>Avaliação criteriosa com metas claras, acompanhando a evolução real em cada fase.</p>
+                            </article>
+
+                            <article class="pillar-card pillar-yellow">
+                                <span class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                </span>
+                                <h3>Família participante</h3>
+                                <p>Devolutivas constantes e orientações simples para os pais estimularem em casa.</p>
+                            </article>
+
+                            <article class="pillar-card pillar-lavender">
+                                <span class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                                </span>
+                                <h3>Olhar integrado</h3>
+                                <p>Integração com escola e demais especialistas quando necessário para potencializar resultados.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="servicos" class="section bg-cream">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag">Especialidades</span>
+                    <h2 class="heading-secondary">Nossos principais serviços</h2>
+                    <p class="text-normal section-subtitle">
+                        Cuidamos de cada detalhe para o desenvolvimento pleno da fala, audição, alimentação e interação do seu filho.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Serviço 1 -->
+                    <article class="service-card service-pink reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                        </div>
+                        <h3>Avaliação de Fala e Linguagem</h3>
+                        <p>Diagnóstico e intervenções personalizadas para atrasos na fala, trocas de fonemas, gagueira e distúrbios de comunicação infantil.</p>
+                        <ul class="service-points">
+                            <li>Estímulo de vocabulário e frases</li>
+                            <li>Correção de trocas na pronúncia</li>
+                            <li>Fluência e confiança ao falar</li>
+                        </ul>
+                        <button type="button" class="service-cta" data-pick-service="Avaliação de Fala e Linguagem">
+                            <span>Quero saber mais</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </article>
+
+                    <!-- Serviço 2 -->
+                    <article class="service-card service-green reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+                        </div>
+                        <h3>Testes e Audiometria</h3>
+                        <p>Exames auditivos infantis como audiometria e Teste da Orelhinha, essenciais para a detecção precoce e saúde auditiva.</p>
+                        <ul class="service-points">
+                            <li>Triagem auditiva neonatal</li>
+                            <li>Audiometria lúdica infantil</li>
+                            <li>Avaliação do processamento auditivo</li>
+                        </ul>
+                        <button type="button" class="service-cta" data-pick-service="Testes e Audiometria">
+                            <span>Quero saber mais</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </article>
+
+                    <!-- Serviço 3 -->
+                    <article class="service-card service-lavender reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" /></svg>
+                        </div>
+                        <h3>Atendimento a Crianças com TEA</h3>
+                        <p>Estratégias especializadas e comunicação alternativa para fortalecer a interação social e a expressão no Transtorno do Espectro Autista.</p>
+                        <ul class="service-points">
+                            <li>Comunicação alternativa e aumentativa</li>
+                            <li>Atenção compartilhada e interação</li>
+                            <li>Parceria ativa com pais e escola</li>
+                        </ul>
+                        <button type="button" class="service-cta" data-pick-service="Atendimento a Crianças com TEA">
+                            <span>Quero saber mais</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </article>
+
+                    <!-- Serviço 4 -->
+                    <article class="service-card service-peach reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <h3>Motricidade e Deglutição</h3>
+                        <p>Terapia especializada para dificuldades de mastigação, respiração oral, seletividade alimentar e deglutição infantil.</p>
+                        <ul class="service-points">
+                            <li>Mastigação e deglutição seguras</li>
+                            <li>Reabilitação da respiração oral</li>
+                            <li>Fortalecimento muscular facial</li>
+                        </ul>
+                        <button type="button" class="service-cta" data-pick-service="Motricidade e Deglutição">
+                            <span>Quero saber mais</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHECKLIST INTERATIVO PARA PAIS -->
+        <section id="sinais" class="section bg-white">
+            <div class="container">
+                <div class="signals-box reveal">
+                    <div class="signals-header">
+                        <span class="section-tag">Guia rápido para pais</span>
+                        <h2 class="heading-secondary">Quando procurar um fonoaudiólogo?</h2>
+                        <p class="text-normal">
+                            Marque abaixo os sinais que você percebe no dia a dia do seu filho. Este guia é apenas informativo e ajuda você a iniciar a conversa conosco.
                         </p>
                     </div>
-                    <img src="img/Prancheta20.png" alt="Fonoaudióloga interagindo com uma criança" class="image-full">
-                </div>
-            </div>
-        </section>
 
-        <section id="servicos" class="servicos-section section bg-light">
-            <div class="container">
-                <h2 class="heading-secondary">Nossos principais serviços</h2>
-                <p class="text-normal text-center">
-                    Cuidamos de cada detalhe para o desenvolvimento pleno da comunicação do seu filho.
-                </p>
-                <div class="servicos-grid">
-                    <div class="servico-card">
-                        <h3>Avaliação de Fala e Linguagem</h3>
-                        <p>Diagnóstico e intervenções personalizadas para gagueira, atrasos na fala e distúrbios de comunicação em crianças.</p>
+                    <div class="signals-chips" id="signalsList" role="group" aria-label="Sinais comuns na infância">
+                        <button type="button" class="signal-chip" aria-pressed="false" data-signal="Atraso para começar a falar ou poucas palavras para a idade">
+                            <span class="chip-check" aria-hidden="true"></span>
+                            Poucas palavras para a idade
+                        </button>
+                        <button type="button" class="signal-chip" aria-pressed="false" data-signal="Troca ou omissão de letras ao falar">
+                            <span class="chip-check" aria-hidden="true"></span>
+                            Troca letras ao falar
+                        </button>
+                        <button type="button" class="signal-chip" aria-pressed="false" data-signal="Gagueira ou esforço ao iniciar frases">
+                            <span class="chip-check" aria-hidden="true"></span>
+                            Gagueira ou travamento na fala
+                        </button>
+                        <button type="button" class="signal-chip" aria-pressed="false" data-signal="Pouco contato visual ou dificuldade de interação (TEA)">
+                            <span class="chip-check" aria-hidden="true"></span>
+                            Pouca interação ou contato visual
+                        </button>
+                        <button type="button" class="signal-chip" aria-pressed="false" data-signal="Dificuldade para mastigar, engolir ou respiração pela boca">
+                            <span class="chip-check" aria-hidden="true"></span>
+                            Mastigação, engasgos ou boca aberta
+                        </button>
+                        <button type="button" class="signal-chip" aria-pressed="false" data-signal="Parece não escutar quando chamado ou precisa de teste auditivo">
+                            <span class="chip-check" aria-hidden="true"></span>
+                            Não responde quando chamado
+                        </button>
                     </div>
-                    <div class="servico-card">
-                        <h3>Testes e Audiometria</h3>
-                        <p>Realizamos exames auditivos como audiometria e Teste da Orelhinha, essenciais para a detecção precoce de problemas.</p>
-                    </div>
-                    <div class="servico-card">
-                        <h3>Atendimento a Crianças com TEA</h3>
-                        <p>Especialistas em comunicação alternativa e estratégias para melhorar a interação social e a expressão em crianças com Transtorno do Espectro Autista.</p>
-                    </div>
-                    <div class="servico-card">
-                        <h3>Distúrbios de Deglutição</h3>
-                        <p>Acompanhamento e terapia para dificuldades na mastigação, respiração e deglutição, promovendo mais saúde e bem-estar.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <section id="depoimentos" class="depoimentos-section section">
-            <div class="container">
-                <h2 class="heading-secondary text-center">O que os pais dizem sobre nós</h2>
-                <div class="depoimentos-grid">
-                    <div class="depoimento-card">
-                        <p>"A FonoKids transformou a vida do meu filho! A Dra. Luiza é incrível e super atenciosa. Em pouco tempo, vimos uma melhora significativa na fala e na confiança dele."</p>
-                        <cite class="autor">- Ana, mãe do Pedro</cite>
-                    </div>
-                    <div class="depoimento-card">
-                        <p>"Chegamos na FonoKids com muitas dúvidas, mas saímos com a certeza de que encontramos o lugar certo. O ambiente é acolhedor e a equipe é muito profissional. Meu filho se sente à vontade e adora as sessões."</p>
-                        <cite class="autor">- João, pai da Maria</cite>
-                    </div>
-                    <div class="depoimento-card">
-                        <p>"Agradeço imensamente o trabalho da clínica. O suporte que tivemos foi essencial para o desenvolvimento da nossa filha. Eles realmente se importam e fazem a diferença na vida das famílias."</p>
-                        <cite class="autor">- Camila, mãe da Sofia</cite>
+                    <div class="signals-result" id="signalsResult" aria-live="polite">
+                        <div class="signals-result-copy">
+                            <strong id="signalsResultTitle">Toque em um ou mais sinais acima para receber uma orientação</strong>
+                            <p id="signalsResultText">Quanto mais cedo a avaliação começa, mais leve e natural é o desenvolvimento da criança.</p>
+                        </div>
+                        <div class="signals-result-actions">
+                            <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20uma%20avalia%C3%A7%C3%A3o%20infantil." target="_blank" rel="noopener" id="signalsWhatsappBtn" class="btn btn-primary btn-sm">
+                                Conversar no WhatsApp
+                            </a>
+                            <button type="button" id="signalsUseFormBtn" class="btn btn-outline btn-sm" hidden>
+                                Levar para o formulário
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="contato" class="contato-section section bg-light">
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona" class="section bg-cream">
             <div class="container">
-                <h2 class="heading-secondary text-center">Fale Conosco</h2>
-                <p class="text-normal text-center">Preencha o formulário abaixo ou entre em contato diretamente. Estamos prontos para te ajudar!</p>
-                <form class="contato-form">
-                    <input type="text" name="nome" placeholder="Seu Nome Completo" required>
-                    <input type="email" name="email" placeholder="Seu E-mail" required>
-                    <input type="tel" name="telefone" placeholder="Seu Telefone (opcional)">
-                    <textarea name="mensagem" rows="5" placeholder="Sua Mensagem" required></textarea>
-                    <button type="submit" class="btn btn-primary btn-full">Enviar Mensagem</button>
-                </form>
+                <div class="section-header text-center reveal">
+                    <span class="section-tag">Jornada acolhedora</span>
+                    <h2 class="heading-secondary">Como funciona o atendimento</h2>
+                    <p class="text-normal section-subtitle">
+                        Um processo simples, transparente e pensado para deixar pais e crianças tranquilos desde o primeiro contato.
+                    </p>
+                </div>
+
+                <ol class="steps-grid">
+                    <li class="step-card reveal">
+                        <span class="step-num step-num-pink" aria-hidden="true">1</span>
+                        <h3>Primeiro contato</h3>
+                        <p>Você nos chama pelo WhatsApp ou envia uma mensagem aqui pelo site contando a idade da criança e o que observou.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <span class="step-num step-num-green" aria-hidden="true">2</span>
+                        <h3>Avaliação lúdica</h3>
+                        <p>Recebemos a família em um encontro leve e acolhedor, observando a criança por meio de brincadeiras e atividades dirigidas.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <span class="step-num step-num-yellow" aria-hidden="true">3</span>
+                        <h3>Plano e evolução</h3>
+                        <p>Montamos um plano terapêutico personalizado, com sessões divertidas e retornos frequentes para acompanhar cada conquista.</p>
+                    </li>
+                </ol>
             </div>
         </section>
+
+        <!-- DEPOIMENTOS -->
+        <section id="depoimentos" class="section bg-white">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag">Famílias felizes</span>
+                    <h2 class="heading-secondary">O que os pais dizem sobre nós</h2>
+                    <p class="text-normal section-subtitle">
+                        Histórias reais de carinho, evolução e confiança construídas juntos.
+                    </p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <article class="testimonial-card testimonial-yellow reveal">
+                        <div class="stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+                        <blockquote>
+                            "A FonoKids transformou a vida do meu filho! A Dra. Luiza é incrível e super atenciosa. Em pouco tempo, vimos uma melhora significativa na fala e na confiança dele."
+                        </blockquote>
+                        <footer class="testimonial-author">
+                            <span class="author-avatar avatar-pink" aria-hidden="true">A</span>
+                            <div>
+                                <cite>Ana</cite>
+                                <small>Mãe do Pedro</small>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <article class="testimonial-card testimonial-mint reveal">
+                        <div class="stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+                        <blockquote>
+                            "Chegamos na FonoKids com muitas dúvidas, mas saímos com a certeza de que encontramos o lugar certo. O ambiente é acolhedor e a equipe é muito profissional. Meu filho adora as sessões."
+                        </blockquote>
+                        <footer class="testimonial-author">
+                            <span class="author-avatar avatar-green" aria-hidden="true">J</span>
+                            <div>
+                                <cite>João</cite>
+                                <small>Pai da Maria</small>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <article class="testimonial-card testimonial-peach reveal">
+                        <div class="stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+                        <blockquote>
+                            "Agradeço imensamente o trabalho da clínica. O suporte que tivemos foi essencial para o desenvolvimento da nossa filha. Eles realmente se importam e fazem a diferença na vida das famílias."
+                        </blockquote>
+                        <footer class="testimonial-author">
+                            <span class="author-avatar avatar-lavender" aria-hidden="true">C</span>
+                            <div>
+                                <cite>Camila</cite>
+                                <small>Mãe da Sofia</small>
+                            </div>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="duvidas" class="section bg-cream">
+            <div class="container container-narrow">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag">Tire suas dúvidas</span>
+                    <h2 class="heading-secondary">Perguntas frequentes</h2>
+                </div>
+
+                <div class="faq-list reveal">
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Com qual idade posso levar meu filho ao fonoaudiólogo?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Desde recém-nascido! A fonoaudiologia atua desde a triagem auditiva (Teste da Orelhinha) e amamentação até o desenvolvimento da fala, linguagem, alfabetização e interação ao longo de toda a infância.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Preciso de encaminhamento médico para agendar uma avaliação?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Não é obrigatório. Caso os pais percebam qualquer dúvida sobre fala, audição, mastigação ou interação, já podem agendar diretamente uma avaliação inicial conosco.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Como funciona a primeira consulta na FonoKids?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Primeiro conversamos com os pais para ouvir a história e a rotina da criança. Depois, avaliamos o pequeno de maneira lúdica e sem pressão, e explicamos com clareza se há indicação de terapia e quais serão os próximos passos.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Os pais recebem orientações para ajudar em casa?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Sim! A participação da família acelera muito os resultados. Compartilhamos sugestões de brincadeiras e hábitos simples para aplicar no dia a dia, de forma leve e prazerosa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="section bg-white">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag">Vamos conversar</span>
+                    <h2 class="heading-secondary">Fale com a FonoKids</h2>
+                    <p class="text-normal section-subtitle">
+                        Tire dúvidas ou agende a avaliação do seu filho pelo formulário ou diretamente no nosso WhatsApp.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Cartão de Informações -->
+                    <div class="contact-info-card reveal">
+                        <div class="contact-info-head">
+                            <img src="img/Prancheta 14.png" alt="" width="44" height="30" aria-hidden="true">
+                            <div>
+                                <h3>Atendimento acolhedor</h3>
+                                <p>Estamos prontos para receber sua família.</p>
+                            </div>
+                        </div>
+
+                        <ul class="contact-list">
+                            <li>
+                                <span class="contact-icon contact-icon-green" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                </span>
+                                <div>
+                                    <span class="contact-label">WhatsApp</span>
+                                    <a href="https://wa.me/55" target="_blank" rel="noopener" class="contact-value">(XX) XXXX-XXXX</a>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="contact-icon contact-icon-pink" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                </span>
+                                <div class="contact-email-row">
+                                    <div>
+                                        <span class="contact-label">E-mail</span>
+                                        <a href="mailto:fonokids@gmail.com" class="contact-value">fonokids@gmail.com</a>
+                                    </div>
+                                    <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="fonokids@gmail.com">Copiar</button>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="contact-icon contact-icon-yellow" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                </span>
+                                <div>
+                                    <span class="contact-label">Endereço</span>
+                                    <p class="contact-value">Rua do Morango, nº 133 · Centro de Brejo</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="contact-icon contact-icon-lavender" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </span>
+                                <div>
+                                    <span class="contact-label">Horário de atendimento</span>
+                                    <p class="contact-value">Segunda a Sexta · 08h às 18h</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="contact-socials">
+                            <span>Acompanhe nas redes:</span>
+                            <div class="social-links">
+                                <a href="#contato" aria-label="Instagram da FonoKids" class="social-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+                                </a>
+                                <a href="#contato" aria-label="Facebook da FonoKids" class="social-btn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" /></svg>
+                                </a>
+                                <a href="https://wa.me/55" target="_blank" rel="noopener" aria-label="WhatsApp da FonoKids" class="social-btn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.42z" /></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário Interativo -->
+                    <form class="contact-form reveal" id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome">Nome do responsável *</label>
+                                <input type="text" id="nome" name="nome" placeholder="Ex: Maria Oliveira" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">WhatsApp / Telefone *</label>
+                                <input type="tel" id="telefone" name="telefone" placeholder="(00) 90000-0000" autocomplete="tel" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="servico">Serviço de interesse</label>
+                                <select id="servico" name="servico">
+                                    <option value="">Avaliação geral / ainda não sei</option>
+                                    <option value="Avaliação de Fala e Linguagem">Avaliação de Fala e Linguagem</option>
+                                    <option value="Testes e Audiometria">Testes e Audiometria</option>
+                                    <option value="Atendimento a Crianças com TEA">Atendimento a Crianças com TEA</option>
+                                    <option value="Motricidade e Deglutição">Motricidade e Deglutição</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Conte um pouco sobre a criança *</label>
+                            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Idade do seu filho e o que você gostaria de acompanhar…" required></textarea>
+                        </div>
+
+                        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></p>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-full">
+                                Enviar pelo WhatsApp
+                            </button>
+                            <p class="form-hint">Ao clicar, preparamos sua mensagem pronta para envio rápido no WhatsApp da clínica.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
     </main>
 
+    <!-- ================= FOOTER ================= -->
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-col">
-                <h3 class="footer-heading">FonoKids</h3>
-                <p>Cuidando com amor, vivendo com alegria.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Instagram"><img src="img/instagram.png" alt="Instagram"></a>
-                    <a href="#" aria-label="Facebook"><img src="img/facebook.png" alt="Facebook"></a>
-                    <a href="#" aria-label="WhatsApp"><img src="img/whatsapp.png" alt="WhatsApp"></a>
-                </div>
+                <a href="#inicio" class="brand brand-footer">
+                    <img src="img/Prancheta 14.png" alt="" class="brand-rainbow" width="46" height="32">
+                    <span class="brand-text">
+                        <strong>FonoKids</strong>
+                        <small>Dra. Luiza Jacinto</small>
+                    </span>
+                </a>
+                <p class="footer-tagline">Cuidando com amor, construindo confiança e vivendo com alegria cada conquista da infância.</p>
             </div>
+
             <div class="footer-col">
-                <h3 class="footer-heading">Links Rápidos</h3>
+                <h3 class="footer-heading">Navegação</h3>
                 <ul class="footer-list">
                     <li><a href="#inicio">Início</a></li>
-                    <li><a href="#clinica">Clínica</a></li>
+                    <li><a href="#clinica">A Clínica</a></li>
                     <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#sinais">Quando procurar?</a></li>
                     <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#duvidas">Dúvidas frequentes</a></li>
                 </ul>
             </div>
+
             <div class="footer-col">
                 <h3 class="footer-heading">Contato</h3>
                 <address class="footer-address">
-                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/55">(XX) XXXX-XXXX</a></p>
-                    <p><strong>Email:</strong> fonokids@gmail.com</p>
-                    <p><strong>Endereço:</strong> Rua do Morango, n 133, Centro de Brejo</p>
+                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/55" target="_blank" rel="noopener">(XX) XXXX-XXXX</a></p>
+                    <p><strong>E-mail:</strong> <a href="mailto:fonokids@gmail.com">fonokids@gmail.com</a></p>
+                    <p><strong>Endereço:</strong> Rua do Morango, nº 133, Centro de Brejo</p>
                 </address>
             </div>
         </div>
-        <div class="copyright">
-            <p>&copy; 2024 FonoKids. Todos os direitos reservados.</p>
+
+        <div class="container copyright">
+            <p>&copy; <span id="currentYear">2026</span> FonoKids · Dra. Luiza Jacinto — Fonoaudiologia Infantil. Todos os direitos reservados.</p>
         </div>
     </footer>
 
+    <!-- Botão flutuante WhatsApp + Voltar ao topo -->
+    <div class="floating-controls">
+        <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+        </button>
+
+        <a href="https://wa.me/55?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20FonoKids." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Agendar consulta pelo WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.42z" />
+            </svg>
+            <span class="fab-label">Agendar</span>
+        </a>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js" defer></script>
 </body>
 
 </html>
